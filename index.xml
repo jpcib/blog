@@ -10,7 +10,158 @@
 <atom:link href="https://blog.juancib.ar/index.xml" rel="self" type="application/rss+xml"/>
 <description>Análisis de datos, R y geografía, con el proceso a la vista.</description>
 <generator>quarto-1.8.27</generator>
-<lastBuildDate>Thu, 08 Oct 2026 03:00:00 GMT</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 03:00:00 GMT</lastBuildDate>
+<item>
+  <title>Me verás volver</title>
+  <dc:creator>Juan Cibantos</dc:creator>
+  <link>https://blog.juancib.ar/posts/2026-12-17-me-veras-volver/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p>Salís de tu casa para caminar las cuadras que te separan del subte, mientras prendés los auriculares, tratás de recordar si cerraste bien la puerta con llave y si la billetera está en el mismo bolsillo de la cartera que ayer, ya comenzaste a bajar las escaleras del subte. El cartel rojo cae como ascensor sin cables: hoy comenzaban las obras en la estación y cierra durante un mes (si se dignan a cumplir con el plazo). Tus planes de todos los días acaban de cambiar, muy probablemente para mal. Respirás y pensás tus opciones: ¿a cuánto está la próxima estación? ¿Qué colectivo te lleva directo al mismo lugar? ¿Vale la pena pagar por un auto?</p>
+<p>Para obtener una base firme desde donde responder estas preguntas y ordenar la <a href="https://cenital.com/la-regla-google-maps-del-transporte-publico-como-ofrece-auto-o-bondi/">miríada de dimensiones</a> que guían la decisión de las personas vamos a comenzar por el subte. Para ello necesitamos poder responder tres preguntas: ¿Cuándo cerró cada estación? ¿cuántos de sus pasajeros eligieron ir hasta una estación vecina? y ¿cuántos volvieron cuando la estación reabrió? No vamos a entrar todavía en quienes eligieron otro medio de transporte diferente, eso también se mezcla con <a href="https://ria.utn.edu.ar/items/9b995c3c-cfcd-4584-b28c-880ebb29a135">otros problemas</a> y factores, con cuál es el destino, horario, etc.</p>
+<section id="cuándo-y-cuánto-tiempo-cerró-cada-estación" class="level1">
+<h1>1. ¿Cuándo y cuánto tiempo cerró cada estación?</h1>
+<p>El primer tema fue encontrar los cierres. Si bien fueron en general publicitados y la información replicada por numerosas notas de medios la recopilación de todas las obras, la fecha en la que comenzaba y debería terminar cada una deja lugar a errores. Determinar cuánto fue planificado originalmente y cuánto tiempo estuvo realmente cerrada es un laberinto lleno de buenas intenciones, demoras, contradicciones y promesas. Por ello decidí desde temprano que la única fuente de verdad para todo esto sería un solo dataset: el dato de <a href="https://data.buenosaires.gob.ar/dataset/subte-viajes-molinetes">pasajes registrados por cada molinete de la red de subte</a> desde enero 2022 hasta septiembre 2026 (último dato publicado a la fecha).<sup>1</sup></p>
+<p>La consigna es relativamente sencilla: cada vez que una estación no reporta actividad por una cierta cantidad de días seguidos podemos asumir que estuvo cerrada, y así también evitamos incluir paros o cierres parciales por otros motivos. Con ello y algunos análisis extra encontramos que desde principios de 2023<sup>2</sup> y hasta septiembre de 2026 cerraron por obras unas 25 estaciones en el marco del plan de renovación; estaciones que en conjunto ingresan 193 mil <strong>pasajeros</strong> en un día hábil promedio normal, lo cual es un cuarto (26%) del promedio de toda la red en un día hábil (744 mil pasajes en promedio).<sup>3</sup></p>
+<div id="carrusel-cierres" class="carousel carousel-dark slide">
+<div class="carousel-inner">
+<div class="carousel-item active">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://blog.juancib.ar/posts/2026-12-17-me-veras-volver/figuras/f01-un-cierre-en-los-molinetes.png" class="img-fluid figure-img" style="width:100.0%" alt="Entradas diarias de Bulnes en 2023, con el cierre en cero y las líneas del día mediano y del 5%"></p>
+<figcaption>Un cierre visto en los molinetes: las entradas diarias de Bulnes en 2023.</figcaption>
+</figure>
+</div>
+</div>
+<div class="carousel-item">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://blog.juancib.ar/posts/2026-12-17-me-veras-volver/figuras/f02-los-25-cierres.png" class="img-fluid figure-img" style="width:100.0%" alt="Los 25 cierres como barras en el tiempo, con asterisco los cinco que seguían cerrados"></p>
+<figcaption>Los 25 cierres, de 2022 a 2026.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<button class="carousel-control-prev" type="button" data-bs-target="#carrusel-cierres" data-bs-slide="prev">
+  
+  <span class="visually-hidden">Anterior</span>
+</button>
+<button class="carousel-control-next" type="button" data-bs-target="#carrusel-cierres" data-bs-slide="next">
+  
+  <span class="visually-hidden">Siguiente</span>
+</button>
+</div>
+<p>Del análisis excluyo a propósito al cierre completo de la línea D, debido a que es poco útil para contestar la pregunta sobre las estaciones vecinas. Por este y otro motivo metodológico respecto de la línea de base de usuarios también queda afuera Facultad de Medicina, tocada por el cierre total de la D. También corren el mismo destino las estaciones que al finalizar la serie de tiempo de los datos aún seguían cerradas, ya que implican no poder contestar la tercera pregunta. Ambas decisiones responden a limitar el riesgo de introducir ruido a los datos.</p>
+</section>
+<section id="cuántos-pasajeros-decidieron-ir-hasta-una-estación-vecina" class="level1">
+<h1>2. ¿Cuántos pasajeros decidieron ir hasta una estación vecina?</h1>
+<p>Supongamos que mi trayecto implica tomar algún tren hasta la estación Retiro y de allí llegar hasta, por ejemplo (y sin sesgo alguno), la Facultad de Cs. Sociales de la UBA (o alguna de las otras facultades entre las Avenidas Independencia y San Juan). En un día típico podría, por costumbre, tomarme la línea C hasta alguna de las estaciones homónimas a dichas avenidas, ambas supongamos a distancia similar de mi destino. Si un día cierra la estación Retiro de la línea C, podría entonces subirme a la línea E en el mismo lugar, o caminar hasta la estación Gral. San Martín para tomarme la línea que conozco, o utilizar otro medio de transporte. Suponiendo que la menor fricción para la mayor cantidad de usuarios es continuar utilizando el subte, debería darse un incremento notable de los pasajes en las estaciones vecinas.</p>
+<p>La forma más directa de responder sería mirar cuánta gente entraba por las vecinas el mes antes del cierre y compararla con la que entró durante. El problema es que entre un mes y otro cambian muchas cosas además del cierre. En enero el subte se vacía y en marzo se vuelve a llenar con las clases. Un mes con cinco domingos y un feriado tiene menos pasajes que uno sin ninguno. Si una estación cierra en marzo y sus vecinas suben respecto de febrero y no se compensa, no habría forma de saber cuánto de esa suba es el cierre y cuánto es el comienzo de clases. Sumado a esto en los últimos años la tarifa subió seguido: <a href="https://observatoriociudad.org/informe-sobre-la-evoluci%C3%B3n-de-pasajeros-y-la-tarifa-del-subte-de-la-ciudad-de-buenos-aires-en-la-%C3%BAltima-d%C3%A9cada-2015-2025">entre febrero y diciembre de 2024 pasó de $125 a $832</a>, y la red fue perdiendo un 14,5% de pasajeros pagos en 2024 respecto de 2023 y llegando a una caída de casi el 20% en 2026<sup>4</sup>.</p>
+<p>Para separar las dos cosas necesito saber cuánta gente habrían tenido las vecinas si no cerraba nada. Eso no se puede ver, pero se puede estimar con otras estaciones que pasaron por lo mismo, menos el cierre. Usé las que están a entre un kilómetro y medio y tres kilómetros de la estación cerrada. Están lo bastante lejos para que los cambios que experimentan no estén relacionados al cierre, y lo bastante cerca para tener la misma época del año, los mismos feriados y la misma tarifa.</p>
+<p>La cuenta tiene dos pasos. Primero, el punto de partida de cada estación: su promedio de pasajes por día en las cuatro semanas anteriores al cierre, con fines de semana y feriados incluidos. Como son cuatro semanas justas, cada día de la semana pesa lo mismo. Después comparo cuánto se movieron las vecinas desde ese punto con cuánto se movió el grupo de comparación en las mismas fechas. Por ejemplo, si el grupo de comparación bajó 10%, espero que las vecinas también bajen 10%. Si en cambio se quedaron igual, están 11% por encima de lo esperado, y eso es lo que le atribuyo al cierre.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://blog.juancib.ar/posts/2026-12-17-me-veras-volver/figuras/f04-comparacion-bulnes.png" class="img-fluid figure-img"></p>
+<figcaption>Bulnes, vecinas y el grupo de control.</figcaption>
+</figure>
+</div>
+<p>Antes de creerle a la cuenta, la probé en las semanas del año anterior a cada cierre, dejando afuera las que tenían otro cierre cerca: Ahí las vecinas tendrían que dar justo lo esperado, y dan entre 1 y 2% por debajo.</p>
+<section id="entonces-cuánta-gente-camina-hasta-las-estaciones-vecinas" class="level2">
+<h2 class="anchored" data-anchor-id="entonces-cuánta-gente-camina-hasta-las-estaciones-vecinas">Entonces, ¿cuánta gente camina hasta las estaciones vecinas?</h2>
+<p><strong>Mientras dura el cierre, las estaciones a menos de un kilómetro registran una mediana del 16% más entradas de lo esperado.</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://blog.juancib.ar/posts/2026-12-17-me-veras-volver/figuras/f07-hasta-donde-va.png" class="img-fluid figure-img"></p>
+<figcaption>Entradas que reaparecen hasta cada distancia de la estación cerrada, de 0 a 1500 metros</figcaption>
+</figure>
+</div>
+<p>En 16 de los 18 cierres medibles<sup>5</sup> las vecinas están por arriba de lo esperado sin el cierre, y en 14 de ellos por casi 9% o más. Antes de continuar, conviene investigar qué pasa con los cuatro cierres donde las vecinas casi no se mueven o incluso baja la cantidad de pasajeros, lo cual es un comportamiento atípico.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://blog.juancib.ar/posts/2026-12-17-me-veras-volver/figuras/f06-vecinas-por-cierre.png" class="img-fluid figure-img"></p>
+<figcaption>Las vecinas de cada cierre, por encima de lo esperado, una fila por cierre</figcaption>
+</figure>
+</div>
+<p>General San Martín (C), Pasteur, Pueyrredón y Uruguay (B), para estos casos miré las mismas vecinas, en las mismas fechas, en un año sin cierres cerca. Las vecinas de General San Martín bajan 11%, y un año antes, sin ningún cierre, habían bajado casi lo mismo: 11,7%. Retiro, Carlos Pellegrini y Florida pierden más pasajeros que el resto de la red todos los años entre febrero y marzo. Una vez descontada la temporada, las vecinas quedan en cero. Pasteur da casi cero los dos años. En esas dos estaciones la gente no parece haberse ido a las vecinas. En Pueyrredón pasa lo contrario: dos años antes (el año previo no es comparable por el cierre de la línea D) las vecinas habían bajado 8%, así que ese cero esconde una suba de unos 8 puntos. Por último, Uruguay no tiene un año limpio (sin cierres) contra el cual comparar.</p>
+<p>Volviendo entonces a ese 16% de absorción, traducirlo a cuántas personas representa para la estación cerrada es algo más difícil. De cada 100 entradas que tenía, entre 35 y 56 reaparecen en las vecinas. La diferencia entre los dos números es debido a vecinas que en ese momento también estaban cerca de otro cierre, y no hay forma de saber de cuál de los dos venía su gente. <strong>En resumen, podemos afirmar que entre un tercio y la mitad de las personas afectadas por un cierre permanecen en la red de subte.</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://blog.juancib.ar/posts/2026-12-17-me-veras-volver/figuras/f08-de-cada-100.png" class="img-fluid figure-img"></p>
+<figcaption>Barra de 100 entradas partida en tres: 35 en las vecinas, 21 en vecinas que también reciben de otro cierre y 44 que no aparecen</figcaption>
+</figure>
+</div>
+<p>Cierre por cierre, el número es todavía menos preciso, porque una estación chica suele estar rodeada de vecinas mucho más grandes. Las de Piedras, por ejemplo, suman 25 veces sus entradas: una variación del 1% en esas vecinas, que es ruido común, equivale a la cuarta parte de toda la gente de Piedras.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://blog.juancib.ar/posts/2026-12-17-me-veras-volver/figuras/f09-tamano-de-las-vecinas.png" class="img-fluid figure-img"></p>
+<figcaption>Cuántas veces más entradas tienen las vecinas que la estación, una barra por cierre, con Piedras destacada</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="el-hijo-pródigo-cuántos-vuelven-y-a-qué-ritmo" class="level1">
+<h1>3. El hijo pródigo: ¿Cuántos vuelven y a qué ritmo?</h1>
+<p>Medí las 19 reaperturas. La estación reabre y tarda en recuperar su nivel:</p>
+<ul>
+<li>La primera semana entran entre el 72 y el 75% de lo esperado.</li>
+<li>A los tres meses, alrededor del 89% (entre 85 y 94%).</li>
+<li>A los cinco o seis meses, entre 95 y 100%. Desde ahí el dato no alcanza para distinguir si la estación volvió entera o se quedó un poco abajo debido a la tendencia general del subte.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://blog.juancib.ar/posts/2026-12-17-me-veras-volver/figuras/f10-la-vuelta.png" class="img-fluid figure-img"></p>
+<figcaption>Entradas de las estaciones reabiertas sobre lo esperado, semana a semana durante 24 semanas, con su banda</figcaption>
+</figure>
+</div>
+<p>Cuando la estación reabre la mayoría de los pasajeros vuelven en las primeras semanas, pero luego se ralentiza. En los dos meses posteriores una estación típica retoma 83% de lo esperado, o el 77% si se miran solo los cierres que no tuvieron otro cierre cerca al mismo tiempo. Sumando las 19 estaciones, son 1,17 millones de entradas menos de lo esperado.</p>
+<p>Si lo vemos desde las vecinas, éstas tardan un poco en soltar. En las dos primeras semanas después de la reapertura todavía están entre 7 y 8% arriba de lo esperado, la mitad de lo que tenían durante el cierre. Desde la tercera semana vuelven a su nivel pre absorción, pero la estación de origen sigue por debajo del nivel anterior al cierre: esa diferencia es gente que no volvió a la estación y tampoco se quedó en las vecinas. Estas son personas que <strong>podrían</strong> haber tomado otro medio de transporte y, como vemos en la figura anterior, no volver a la red de subte hasta varios meses después de la reapertura de la estación.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://blog.juancib.ar/posts/2026-12-17-me-veras-volver/figuras/f11-vecinas-despues.png" class="img-fluid figure-img"></p>
+<figcaption>Las vecinas por encima de lo esperado, semana a semana después de la reapertura, con su nivel durante el cierre como referencia</figcaption>
+</figure>
+</div>
+<p>No encontré relación tampoco entre cuánto duró el cierre y cuánto vuelve: cierres de dos meses y de seis vuelven parecido. Con 19 cierres, una diferencia chica no se vería.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://blog.juancib.ar/posts/2026-12-17-me-veras-volver/figuras/f12-largo-y-vuelta.png" class="img-fluid figure-img"></p>
+<figcaption>Días que duró cada cierre contra las entradas de los dos meses después de reabrir</figcaption>
+</figure>
+</div>
+</section>
+<section id="y-entonces" class="level1">
+<h1>¿Y entonces?</h1>
+<p>Volvamos al cartel rojo. Si entrabas por la estación que cerró, lo más probable es que vos y otras 35-56 personas alrededor tuyo <em>(de cada 100)</em> hayan caminado hasta la siguiente. El rango es ancho porque algunas vecinas recibían gente de dos cierres a la vez, y con estos datos no hay forma de repartirla. Las otras 44, como mínimo, no aparecen en ninguna estación cercana.</p>
+<p>Mientras dura el cierre, las vecinas a menos de un kilómetro reciben, en la mediana, 16% más entradas de lo esperado, y eso pasa en 16 de los 18 cierres que pude medir. Más allá del kilómetro el efecto se apaga, nadie llega a caminar más de 10 cuadras para encontrar otra estación, en promedio las estaciones de subte están a 600 mts, las que más distantes están en la red son Tronador y Lacroze (B) a algo más de 1000 mts.</p>
+<p>La vuelta es más lenta que la ida. La primera semana después de reabrir entra entre el 72 y el 75% de lo esperado, a los tres meses alrededor del 89%, y recién a los cinco o seis meses se acerca al 100%. Las vecinas, en cambio, a las dos semanas ya volvieron a su nivel. En los dos meses posteriores a las 19 reaperturas faltan 1,17 millones de entradas en las estaciones reabiertas. Y no importa mucho cuánto haya durado el cierre: los de dos meses y los de seis vuelven parecido.</p>
+<p>Hay cosas que los molinetes no me dejan afirmar. La principal es adónde fueron los que no aparecen: un colectivo, una estación más lejos, otro medio. Los molinetes cuentan pasajes, no personas, y no dicen de dónde viene ni adónde va cada uno. Tampoco puedo dar un número confiable cierre por cierre, porque en una estación chica rodeada de vecinas grandes, como Piedras, el ruido normal de las vecinas se convierte en una cifra enorme. Y quedan afuera las cinco estaciones que, al último dato publicado, seguían cerradas (plazos, otra vez).</p>
+<p>Esos 44 de cada 100 son la pregunta que dejo para el siguiente post: quiénes eligieron otro medio de transporte, y con qué set de datos podemos aproximar una medida. Luego me permitirá comprobar los resultados contra esta línea de base.</p>
+
+
+</section>
+
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document"><h2 class="anchored quarto-appendix-heading">Notas</h2>
+
+<ol>
+<li id="fn1"><p>Pueden consultar los detalles y peripecias de la limpieza de los datos (y de todo el análisis) en el <a href="https://github.com/jpcib/subte-cierres">proyecto de github</a>↩︎</p></li>
+<li id="fn2"><p>https://buenosaires.gob.ar/gcaba_historico/subte/noticias/plan-de-renovacion-de-estaciones-el-subte-lanzo-una-nueva-licitacion-para-la-segunda↩︎</p></li>
+<li id="fn3"><p>Si consideramos que la gran mayoria de los pasajes de un día hábil promedio son personas que hacen un viaje de ida y vuelta (es decir que pagan dos veces), podemos a grosso modo estimar entre 370 y algo más de 400 mil usuarios únicos, por lo que los cierres podrían haber afectado a algo menos de la mitad de los usuarios de toda la red de subte. (Son cuentas completamente discutibles y a ojo, para pensar si hay una mejor manera de estimar usuarios únicos en base a matriz origen-destino encima de los cierres, etc, etc.)↩︎</p></li>
+<li id="fn4"><p>Mediana de los pasajes pagos de un día hábil de enero a septiembre, solo días con las seis líneas funcionando: 819 mil en 2023, 701 mil en 2024, 697 mil en 2025 y 658 mil en 2026. Incluye las estaciones cerradas por obras, así que una parte de la caída es la que mide este análisis. Si se toman también los pasajes franquiciados la caída va entre el 13,2% y el 14,4% para 2024 y 2026 respectivamente. Tarifa: <a href="https://observatoriociudad.org/informe-sobre-la-evoluci%C3%B3n-de-pasajeros-y-la-tarifa-del-subte-de-la-ciudad-de-buenos-aires-en-la-%C3%BAltima-d%C3%A9cada-2015-2025/">Observatorio Ciudad</a>.↩︎</p></li>
+<li id="fn5"><p>Se cae la estación Loria (A), todas sus vecinas a menos de 1km se encontraban cerca de otro cierre, queda alcanzada por la regla de exclusión. Para resumir de los 25 cierres en el período: 5 no terminaron, Facultad de medicina tiene el cierre de la D completa, y Loria.↩︎</p></li>
+</ol>
+</section></div> ]]></description>
+  <category>transporte</category>
+  <category>R</category>
+  <category>análisis espacial</category>
+  <guid>https://blog.juancib.ar/posts/2026-12-17-me-veras-volver/</guid>
+  <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+  <media:content url="https://blog.juancib.ar/posts/2026-12-17-me-veras-volver/figuras/f10-la-vuelta.png" medium="image" type="image/png" height="81" width="144"/>
+</item>
 <item>
   <title>Cómo complicar un problema sencillo</title>
   <dc:creator>Juan Cibantos</dc:creator>
