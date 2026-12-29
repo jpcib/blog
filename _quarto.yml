@@ -3,6 +3,7 @@ project:
   resources:
     - CNAME
     - img/*
+    - fonts/*
 
 lang: es
 date-format: "DD/MM/YYYY"
@@ -17,14 +18,16 @@ execute:
 website:
   title: "Blog · Juan Cib"
   description: "Análisis de datos, R y geografía, con el proceso a la vista."
+  favicon: img/favicon.svg
   site-url: "https://blog.juancib.ar"
   navbar:
     left:
       - href: https://juancib.ar
         text: "← juancib.ar"
     right:
-      - href: https://juancib.ar/cv.html
-        text: CV
+      # En construcción: descomentar cuando se publique el CV en juancib.ar
+      # - href: https://juancib.ar/cv.html
+      #   text: CV
       - icon: rss
         href: index.xml
   page-footer:
@@ -34,11 +37,11 @@ website:
       [LinkedIn](https://www.linkedin.com/in/juan-cibantos/)
 
 # Look & feel: sistema de diseño juancib.ar (_brand.yml + styles.css).
-# Tema Papel por defecto; el botón de la barra cambia a Noche (noche.scss).
+# Tema Noche por defecto (el primero de la lista); el botón de la barra cambia a Papel.
 format:
   html:
     theme:
-      light: [cosmo, brand, papel.scss]
       dark: [cosmo, brand, noche.scss]
+      light: [cosmo, brand, papel.scss]
     css: styles.css
     include-after-body: categorias.html

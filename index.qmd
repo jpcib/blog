@@ -10,4 +10,5 @@ listing:
   image-height: 200px
   image-placeholder: img/curvas-de-nivel-claro.svg
 page-layout: full
+body-classes: jc-fondo-curvas
 ---
