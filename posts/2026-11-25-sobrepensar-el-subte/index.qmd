@@ -4,7 +4,7 @@ description: "**Y encontrar una excusa para hablar del subte**"
 author: "Juan Cibantos"
 date: 2026-10-08
 lang: es
-categories: [SobrePensar, R, sf, análisis espacial, transporte, docencia]
+categories: [SobrePensar, R, sf, análisis espacial, transporte, estadística]
 execute:
   warning: false
   message: false

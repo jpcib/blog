@@ -4,7 +4,7 @@ description: "**¿Qué hacemos cuando cierra nuestra entrada a la ciudad?**"
 author: "Juan Cibantos"
 date: 2026-12-17
 lang: es
-categories: [transporte, R, análisis espacial]
+categories: [transporte, R, subte, análisis espacial]
 image: figuras/f10-la-vuelta.png
 format:
   html:
